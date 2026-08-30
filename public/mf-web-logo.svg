@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- Background Dark Canvas -->
+  <rect width="100%" height="100%" fill="#09090b"/>
+  
+  <!-- Outer Glow Filter -->
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#a1a1aa" />
+    </linearGradient>
+  </defs>
+
+  <!-- Central Monogram Icon Frame -->
+  <rect x="180" y="110" width="140" height="140" rx="32" fill="#18181b" stroke="#ffffff" stroke-width="3" stroke-opacity="0.3" filter="url(#glow)"/>
+  
+  <!-- Monogram Text MF -->
+  <text x="250" y="198" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="64" fill="url(#brandGrad)" text-anchor="middle" letter-spacing="-3">MF</text>
+
+  <!-- Typography Brand Title -->
+  <text x="250" y="320" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="36" fill="#ffffff" text-anchor="middle" letter-spacing="-1">MF — WEB</text>
+  
+  <!-- Subtitle -->
+  <text x="250" y="358" font-family="monospace, Courier" font-weight="600" font-size="14" fill="#71717a" text-anchor="middle" letter-spacing="6">DIGITAL STUDIO</text>
+  
+  <!-- Decorative Accent Line -->
+  <line x1="200" y1="390" x2="300" y2="390" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 4" />
+</svg>
