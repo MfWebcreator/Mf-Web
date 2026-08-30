@@ -25,7 +25,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  overflow-x: hidden;
+  overflow-x-hidden: hidden;
 }
 
 /* Custom Monochrome Scrollbar */
@@ -46,12 +46,99 @@ body {
   background: rgba(255, 255, 255, 0.4);
 }
 
-/* Grid Matrix Background matching Reference */
+/* -------------------------------------------------------------
+   LIGHT MODE CONTRAST & VIBRANT COLOR OVERRIDES (Only in Light Mode)
+   ------------------------------------------------------------- */
+.light-mode {
+  background-color: #fafafa !important;
+  color: #09090b !important;
+}
+
+/* High contrast black text for headings & white-text elements in light mode */
+.light-mode .text-white {
+  color: #09090b !important;
+}
+
+.light-mode .text-zinc-300,
+.light-mode .text-zinc-400 {
+  color: #3f3f46 !important;
+}
+
+.light-mode .text-zinc-500 {
+  color: #52525b !important;
+}
+
+/* Vibrant color accents ONLY in Light Mode */
+.light-mode h1 span,
+.light-mode .hover\:text-white:hover {
+  color: #2563eb !important; /* Electric Blue Accent */
+}
+
+/* Card backgrounds & borders in light mode with subtle colorful glow */
+.light-mode .bg-zinc-950,
+.light-mode .bg-zinc-950\/60,
+.light-mode .bg-zinc-950\/80,
+.light-mode .bg-zinc-900\/80 {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Borders in light mode */
+.light-mode .border-white\/10,
+.light-mode .border-white\/15,
+.light-mode .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Inputs & Textareas in light mode */
+.light-mode input,
+.light-mode textarea {
+  color: #09090b !important;
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+.light-mode input::placeholder,
+.light-mode textarea::placeholder {
+  color: #71717a !important;
+}
+
+/* Tag Pills in Light Mode with vibrant colors */
+.light-mode .bg-white\/\[0\.02\] {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+
+/* Next Case Study Hero Card in Light mode with gradient aura */
+.light-mode .bg-gradient-to-b {
+  background: linear-gradient(135deg, #ffffff 0%, #f4f4f5 100%) !important;
+  border: 2px solid #3b82f6 !important;
+  box-shadow: 0 20px 50px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Scrollbar in Light Mode */
+.light-mode ::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+
+.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Grid Matrix Background matching Light Mode */
 .bg-tech-grid {
   background-size: 26px 26px;
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.light-mode .bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
 }
 
 /* Custom Glassmorphism Panels */
@@ -65,16 +152,4 @@ body {
 .glass-box:hover {
   border-color: rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.05);
-}
-
-/* Custom Scroll inside Guestbook */
-.custom-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-.custom-scroll::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.4);
-}
-.custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.2);
-  border-radius: 4px;
 }

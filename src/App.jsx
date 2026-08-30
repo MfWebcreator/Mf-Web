@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import IntroCurtain from './components/reactbits/IntroCurtain';
 import InvertFluidCursor from './components/reactbits/InvertFluidCursor';
 import SolareOrbCanvas from './components/reactbits/SolareOrbCanvas';
@@ -9,22 +10,27 @@ import SkillsKeypad from './components/SkillsKeypad';
 import PortfolioShowcase from './components/PortfolioShowcase';
 import Contact from './components/Contact';
 
-export default function App() {
+function MainApp() {
   const [introEntered, setIntroEntered] = useState(false);
+  const { theme } = useTheme();
 
   return (
-    <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black antialiased overflow-x-hidden">
-      {/* Intro Welcome Curtain with tap/click anywhere to enter */}
+    <div className={`relative min-h-screen transition-colors duration-500 antialiased overflow-x-hidden ${
+      theme === 'light' 
+        ? 'bg-zinc-100 text-zinc-900 selection:bg-black selection:text-white' 
+        : 'bg-black text-white selection:bg-white selection:text-black'
+    }`}>
+      {/* Intro Welcome Curtain */}
       <AnimatePresence>
         {!introEntered && (
           <IntroCurtain onEnter={() => setIntroEntered(true)} />
         )}
       </AnimatePresence>
 
-      {/* Fluid Invert-Color Cursor (Difference Blend Mode) */}
+      {/* Fluid Invert-Color Cursor */}
       <InvertFluidCursor />
 
-      {/* 3D Glass Refraction Orb & Kinetic Mesh Background */}
+      {/* 3D Glass Refraction Orb Background */}
       <SolareOrbCanvas />
 
       {/* Main Experience */}
@@ -32,14 +38,19 @@ export default function App() {
         <SolareNavbar />
         <main>
           <Hero />
-          {/* 3D Isometric Keypad Skills Section */}
           <SkillsKeypad />
-          {/* Real Cases & Interactive Lab */}
           <PortfolioShowcase />
-          {/* Contact Sanctuary */}
           <Contact />
         </main>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <MainApp />
+    </ThemeProvider>
   );
 }

@@ -1,11 +1,13 @@
 import React, { useEffect, useRef } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 
 /**
- * 3D Glass Refraction Orb & Kinetic Mesh inspired by Casa Di Solare / WebGL award-winning sites.
- * Rendered in luxury monochrome grey and obsidian black.
+ * 3D Glass Refraction Orb & Kinetic Mesh.
+ * Adaptively renders for both Dark (Obsidian) and Light (Clean White/Grey) modes.
  */
 export default function SolareOrbCanvas() {
   const canvasRef = useRef(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -45,11 +47,14 @@ export default function SolareOrbCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
+      const isLight = document.documentElement.classList.contains('light-mode');
+      const strokeRGB = isLight ? '0, 0, 0' : '255, 255, 255';
+
       const centerX = width > 1024 ? width * 0.65 : width * 0.5;
       const centerY = height * 0.48;
       const baseRadius = Math.min(width * 0.22, 220);
 
-      // 1. Ambient Background Glow Behind the Orb
+      // 1. Ambient Background Glow
       const bgGlow = ctx.createRadialGradient(
         centerX,
         centerY,
@@ -58,8 +63,8 @@ export default function SolareOrbCanvas() {
         centerY,
         baseRadius * 2.5
       );
-      bgGlow.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
-      bgGlow.addColorStop(0.5, 'rgba(120, 120, 130, 0.02)');
+      bgGlow.addColorStop(0, `rgba(${strokeRGB}, ${isLight ? 0.04 : 0.06})`);
+      bgGlow.addColorStop(0.5, `rgba(${strokeRGB}, 0.01)`);
       bgGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
       ctx.fillStyle = bgGlow;
@@ -67,7 +72,7 @@ export default function SolareOrbCanvas() {
       ctx.arc(centerX, centerY, baseRadius * 2.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Kinetic Latitude & Longitude Rings (3D Wireframe / Glass Sphere)
+      // 2. Kinetic Latitude & Longitude Rings
       const numRings = 16;
       ctx.save();
       ctx.translate(centerX, centerY);
@@ -88,8 +93,8 @@ export default function SolareOrbCanvas() {
 
         ctx.ellipse(0, y * scaleY, Math.abs(r * scaleX), Math.abs(r * 0.35), rotY * 0.2, 0, Math.PI * 2);
         
-        const opacity = Math.sin(phi) * 0.18 + 0.04;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+        const opacity = Math.sin(phi) * (isLight ? 0.12 : 0.18) + 0.03;
+        ctx.strokeStyle = `rgba(${strokeRGB}, ${opacity})`;
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
@@ -101,7 +106,7 @@ export default function SolareOrbCanvas() {
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(0, 0, Math.abs(baseRadius * Math.sin(theta)), baseRadius, rotX * 0.3, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, 0.08)`;
+        ctx.strokeStyle = `rgba(${strokeRGB}, ${isLight ? 0.06 : 0.08})`;
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
@@ -116,10 +121,10 @@ export default function SolareOrbCanvas() {
         0,
         baseRadius
       );
-      glassGrad.addColorStop(0, 'rgba(255, 255, 255, 0.18)');
-      glassGrad.addColorStop(0.4, 'rgba(255, 255, 255, 0.04)');
-      glassGrad.addColorStop(0.8, 'rgba(0, 0, 0, 0.4)');
-      glassGrad.addColorStop(1, 'rgba(255, 255, 255, 0.22)');
+      glassGrad.addColorStop(0, `rgba(${strokeRGB}, ${isLight ? 0.15 : 0.18})`);
+      glassGrad.addColorStop(0.4, `rgba(${strokeRGB}, 0.03)`);
+      glassGrad.addColorStop(0.8, isLight ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.4)');
+      glassGrad.addColorStop(1, `rgba(${strokeRGB}, ${isLight ? 0.18 : 0.22})`);
 
       ctx.beginPath();
       ctx.arc(0, 0, baseRadius, 0, Math.PI * 2);
@@ -127,17 +132,9 @@ export default function SolareOrbCanvas() {
       ctx.fill();
 
       // Outer rim highlight
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.strokeStyle = `rgba(${strokeRGB}, ${isLight ? 0.2 : 0.28})`;
       ctx.lineWidth = 1.5;
       ctx.stroke();
-
-      // Specular highlight gleam
-      ctx.beginPath();
-      ctx.ellipse(-baseRadius * 0.35, -baseRadius * 0.35, baseRadius * 0.22, baseRadius * 0.12, -Math.PI / 4, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.filter = 'blur(4px)';
-      ctx.fill();
-      ctx.filter = 'none';
 
       ctx.restore();
 
@@ -154,10 +151,12 @@ export default function SolareOrbCanvas() {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-black">
+    <div className={`fixed inset-0 pointer-events-none -z-10 overflow-hidden transition-colors duration-500 ${
+      theme === 'light' ? 'bg-zinc-100' : 'bg-black'
+    }`}>
       {/* Film Grain Texture */}
       <div 
-        className="absolute inset-0 opacity-[0.04] pointer-events-none mix-blend-screen"
+        className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-multiply"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
         }}
